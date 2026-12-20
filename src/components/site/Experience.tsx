@@ -38,6 +38,11 @@ export default function Experience() {
                   <p className="mt-1 text-sm font-medium text-bone/70">
                     {r.company}
                   </p>
+                  {r.type ? (
+                    <p className="mt-1.5 inline-flex rounded-full border border-white/10 px-2.5 py-0.5 text-[11px] text-muted">
+                      {r.type}
+                    </p>
+                  ) : null}
                   <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
                     {r.summary}
                   </p>

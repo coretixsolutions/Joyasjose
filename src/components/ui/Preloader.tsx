@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-const DURATION = 1600;
+const DURATION = 800;
 
 const TICKER = [
   "Meta Ads",
@@ -48,7 +48,7 @@ export default function Preloader() {
     const fallback = window.setTimeout(() => {
       setProgress(100);
       setLeave(true);
-    }, DURATION + 300);
+    }, DURATION + 200);
 
     return () => {
       cancelAnimationFrame(raf);
@@ -62,7 +62,7 @@ export default function Preloader() {
     const timer = window.setTimeout(() => {
       setDone(true);
       document.body.style.overflow = "";
-    }, 950);
+    }, 650);
     return () => window.clearTimeout(timer);
   }, [leave]);
 
@@ -77,7 +77,7 @@ export default function Preloader() {
       animate={{
         clipPath: leave ? "inset(0% 0% 100% 0%)" : "inset(0% 0% 0% 0%)",
       }}
-      transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
+      transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
       className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-ink px-6"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">

@@ -1,3 +1,4 @@
+import { BLOG_POSTS, SERVICE_PAGES } from "@/lib/content";
 import {
   EDUCATION,
   FAQS,
@@ -63,6 +64,19 @@ export function GET() {
     `- [Testimonials](${SITE_URL}/#testimonials): Client feedback`,
     `- [FAQ](${SITE_URL}/#faq): Common questions from clients`,
     `- [Contact](${SITE_URL}/#contact): Email, phone, social links, and message form`,
+    "",
+    "## Service pages",
+    "",
+    ...SERVICE_PAGES.flatMap((page) => [
+      `- [${page.h1}](${SITE_URL}${page.path}) — ${page.description}`,
+    ]),
+    "",
+    "## Guides",
+    "",
+    `- [Blog](${SITE_URL}/blog): Practical marketing notes for Kerala businesses`,
+    ...BLOG_POSTS.map(
+      (post) => `- [${post.title}](${SITE_URL}${post.path}) — ${post.description}`,
+    ),
     "",
     "## Contact",
     "",

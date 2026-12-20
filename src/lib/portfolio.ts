@@ -89,6 +89,7 @@ export interface Role {
   company: string;
   period: string;
   location: string;
+  type?: string;
   summary: string;
 }
 
@@ -114,6 +115,7 @@ export const ROLES: Role[] = [
     company: "Insignia Inventive Solutions",
     period: "Jun 2025 – May 2026",
     location: "Thrissur, Kerala",
+    type: "Freelance, alongside my full-time role",
     summary:
       "Focused on search engine optimization: research, audits, and on-page improvements that help businesses rank and get found.",
   },
@@ -150,6 +152,7 @@ export interface ServiceItem {
   title: string;
   description: string;
   tags: string[];
+  href?: string;
 }
 
 export const SERVICES: ServiceItem[] = [
@@ -158,12 +161,14 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Full-funnel Facebook and Instagram campaigns: audience research, creative testing, budget control, and ongoing optimization.",
     tags: ["Campaign setup", "A/B testing", "Retargeting"],
+    href: "/services/meta-ads",
   },
   {
     title: "SEO & Content",
     description:
       "Technical checks, keyword research, and on-page improvements that help the right people find your business.",
     tags: ["Audits", "Keywords", "On-page SEO"],
+    href: "/services/seo",
   },
   {
     title: "Social Media Management",

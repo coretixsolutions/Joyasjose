@@ -54,6 +54,15 @@ export default function Services() {
                     </span>
                   ))}
                 </div>
+                {s.href ? (
+                  <a
+                    href={s.href}
+                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-lime underline-offset-4 transition hover:underline"
+                  >
+                    Learn more
+                    <span aria-hidden>→</span>
+                  </a>
+                ) : null}
               </article>
             </Reveal>
           ))}
