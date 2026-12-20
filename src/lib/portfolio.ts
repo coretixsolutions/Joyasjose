@@ -7,6 +7,10 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/joyas-jose-75a269277",
   linkedinLabel: "linkedin.com/in/joyas-jose-75a269277",
   whatsapp: "https://wa.me/919778322717",
+  instagram: "https://www.instagram.com/joyas__jose",
+  instagramLabel: "@joyas__jose",
+  facebook: "https://www.facebook.com/share/1AX69vr22F/",
+  facebookLabel: "facebook.com/share/1AX69vr22F",
   location: "Alpara, Idukki, Kerala, India",
 };
 
@@ -19,11 +23,20 @@ export interface SocialLink {
   href: string;
 }
 
-// Links with an empty href are not shown. Add the Instagram and Facebook profile
-// links to their entries below to show those buttons on the site.
+// Links with an empty href are not shown.
 export const SOCIALS: SocialLink[] = [
-  { platform: "instagram", label: "Instagram", handle: "", href: "" },
-  { platform: "facebook", label: "Facebook", handle: "", href: "" },
+  {
+    platform: "instagram",
+    label: "Instagram",
+    handle: PROFILE.instagramLabel,
+    href: PROFILE.instagram,
+  },
+  {
+    platform: "facebook",
+    label: "Facebook",
+    handle: PROFILE.facebookLabel,
+    href: PROFILE.facebook,
+  },
   {
     platform: "linkedin",
     label: "LinkedIn",
