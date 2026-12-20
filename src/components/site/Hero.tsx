@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Reveal from "@/components/ui/Reveal";
+import SocialLinks from "./SocialLinks";
 
 export default function Hero() {
   return (
@@ -67,7 +68,16 @@ export default function Hero() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.32}>
+          <Reveal delay={0.3}>
+            <div className="mt-8 flex items-center gap-4">
+              <span className="text-xs uppercase tracking-[0.18em] text-muted/70">
+                Follow
+              </span>
+              <SocialLinks />
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.36}>
             <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-3 text-sm">
               <div>
                 <dt className="text-xs uppercase tracking-[0.18em] text-muted/70">

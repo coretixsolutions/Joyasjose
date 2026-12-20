@@ -6,8 +6,70 @@ export const PROFILE = {
   phoneHref: "tel:+919778322717",
   linkedin: "https://www.linkedin.com/in/joyas-jose-75a269277",
   linkedinLabel: "linkedin.com/in/joyas-jose-75a269277",
+  whatsapp: "https://wa.me/919778322717",
   location: "Alpara, Idukki, Kerala, India",
 };
+
+export type SocialPlatform = "instagram" | "facebook" | "linkedin" | "whatsapp";
+
+export interface SocialLink {
+  platform: SocialPlatform;
+  label: string;
+  handle: string;
+  href: string;
+}
+
+// Links with an empty href are not shown. Add the Instagram and Facebook profile
+// links to their entries below to show those buttons on the site.
+export const SOCIALS: SocialLink[] = [
+  { platform: "instagram", label: "Instagram", handle: "", href: "" },
+  { platform: "facebook", label: "Facebook", handle: "", href: "" },
+  {
+    platform: "linkedin",
+    label: "LinkedIn",
+    handle: PROFILE.linkedinLabel,
+    href: PROFILE.linkedin,
+  },
+  {
+    platform: "whatsapp",
+    label: "WhatsApp",
+    handle: PROFILE.phone,
+    href: PROFILE.whatsapp,
+  },
+];
+
+export interface Testimonial {
+  quote: string;
+  name: string;
+  role: string;
+  sample?: boolean;
+}
+
+// Sample testimonials, shown with a "Sample" label on the site.
+// Replace the quote, name and role with real client reviews when you have them.
+export const TESTIMONIALS: Testimonial[] = [
+  {
+    quote:
+      "Joyas explained our ad results in plain words and showed us where the budget was going. For the first time, we knew what was working.",
+    name: "Client name",
+    role: "Owner, retail shop · Idukki",
+    sample: true,
+  },
+  {
+    quote:
+      "The ads were written in Malayalam and English, and we started getting enquiries from nearby towns within the first month.",
+    name: "Client name",
+    role: "Manager, homestay · Munnar",
+    sample: true,
+  },
+  {
+    quote:
+      "Clear reports, quick replies, and a plan we could follow. No jargon, just the next step.",
+    name: "Client name",
+    role: "Founder, service business · Ernakulam",
+    sample: true,
+  },
+];
 
 export interface Role {
   role: string;

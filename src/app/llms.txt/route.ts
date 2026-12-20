@@ -5,6 +5,7 @@ import {
   ROLES,
   SERVICES,
   SKILLS,
+  SOCIALS,
 } from "@/lib/portfolio";
 import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 
@@ -26,7 +27,9 @@ export function GET() {
     "- Background: B.Sc. Computer Science; former Python / Django developer",
     `- Email: ${PROFILE.email}`,
     `- Phone: ${PROFILE.phone}`,
-    `- LinkedIn: ${PROFILE.linkedin}`,
+    ...SOCIALS.filter((s) => s.href).map(
+      (s) => `- ${s.label}: ${s.href}`,
+    ),
     "- Availability: Open to new projects",
     "",
     "## Services",
@@ -57,8 +60,9 @@ export function GET() {
     `- [Process](${SITE_URL}/#process): The four-step workflow from audit to scale`,
     `- [Toolkit](${SITE_URL}/#toolkit): Skills by category`,
     `- [Experience](${SITE_URL}/#experience): Work history and education`,
+    `- [Testimonials](${SITE_URL}/#testimonials): Client feedback`,
     `- [FAQ](${SITE_URL}/#faq): Common questions from clients`,
-    `- [Contact](${SITE_URL}/#contact): Email, phone, LinkedIn, and message form`,
+    `- [Contact](${SITE_URL}/#contact): Email, phone, social links, and message form`,
     "",
     "## Contact",
     "",

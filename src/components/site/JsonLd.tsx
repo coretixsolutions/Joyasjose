@@ -6,6 +6,7 @@ import {
   ROLES,
   SERVICES,
   SKILLS,
+  SOCIALS,
 } from "@/lib/portfolio";
 import {
   SITE_DESCRIPTION,
@@ -19,6 +20,7 @@ export default function JsonLd() {
   const personId = `${url}#person`;
   const businessId = `${url}#business`;
   const portrait = `${SITE_URL}/joyas-portrait-cutout.png`;
+  const sameAs = SOCIALS.filter((s) => s.href).map((s) => s.href);
 
   const address = {
     "@type": "PostalAddress",
@@ -73,7 +75,7 @@ export default function JsonLd() {
         },
         knowsAbout: SKILLS,
         knowsLanguage: ["English", "Malayalam"],
-        sameAs: [PROFILE.linkedin],
+        sameAs,
       },
       {
         "@type": ["LocalBusiness", "ProfessionalService"],
@@ -95,7 +97,7 @@ export default function JsonLd() {
           { "@type": "Country", name: "India" },
         ],
         knowsLanguage: ["English", "Malayalam"],
-        sameAs: [PROFILE.linkedin],
+        sameAs,
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Digital marketing services",

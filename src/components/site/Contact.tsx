@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import Reveal from "@/components/ui/Reveal";
 import { PROFILE } from "@/lib/portfolio";
 import SectionIntro from "./SectionIntro";
+import SocialLinks from "./SocialLinks";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -42,7 +43,7 @@ export default function Contact() {
       <div className="relative mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
         <div>
           <SectionIntro
-            index="07"
+            index="08"
             label="Contact"
             title={
               <>
@@ -107,6 +108,15 @@ export default function Contact() {
                 </p>
                 <p className="mt-1 text-sm text-bone">{PROFILE.location}</p>
               </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.24}>
+            <div className="mt-8 flex items-center gap-4">
+              <span className="text-xs uppercase tracking-[0.18em] text-muted/70">
+                Follow
+              </span>
+              <SocialLinks />
             </div>
           </Reveal>
         </div>

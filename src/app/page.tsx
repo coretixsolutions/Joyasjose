@@ -12,6 +12,7 @@ import Marquee from "@/components/site/Marquee";
 import Nav from "@/components/site/Nav";
 import Process from "@/components/site/Process";
 import Services from "@/components/site/Services";
+import Testimonials from "@/components/site/Testimonials";
 import Toolkit from "@/components/site/Toolkit";
 
 export default function Home() {
@@ -36,6 +37,7 @@ export default function Home() {
         <Process />
         <Toolkit />
         <Experience />
+        <Testimonials />
         <Faq />
         <Contact />
       </main>

@@ -17,7 +17,7 @@ export default function Faq() {
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionIntro
-            index="06"
+            index="07"
             label="FAQ"
             title={
               <>
