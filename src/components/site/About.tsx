@@ -58,8 +58,9 @@ export default function About() {
           <Reveal>
             <p className="text-lg leading-relaxed text-bone/90 sm:text-xl">
               I&apos;m Joyas Jose, a digital marketer and Meta Ads specialist
-              based in Idukki, Kerala. I help brands grow with clear strategy,
-              creative ads, and decisions grounded in data.
+              based in Idukki, Kerala, with 2+ years of experience. I help
+              brands grow with clear strategy, creative ads, and decisions
+              grounded in data.
             </p>
           </Reveal>
           <Reveal delay={0.08}>

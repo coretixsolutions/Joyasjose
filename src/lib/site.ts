@@ -6,20 +6,9 @@ export const SITE_URL = (
 
 export const SITE_NAME = "Joyas Jose";
 
-export const SITE_TITLE = "Joyas Jose — Digital Marketer & Meta Ads Specialist";
+export const SITE_TITLE =
+  "Joyas Jose | Digital Marketer in Idukki, Kerala – Meta Ads & SEO";
 
 export const SITE_DESCRIPTION =
   "Joyas Jose is a digital marketer and Meta Ads specialist in Idukki, Kerala. Meta Ads, SEO, social media, and YouTube marketing that drive measurable growth.";
 
-export const SITE_KEYWORDS = [
-  "Joyas Jose",
-  "digital marketer Idukki",
-  "Meta Ads specialist Kerala",
-  "Facebook ads Kerala",
-  "Instagram ads specialist",
-  "SEO expert Idukki",
-  "social media marketing Kerala",
-  "YouTube marketing",
-  "performance marketing",
-  "digital marketing Idukki",
-];

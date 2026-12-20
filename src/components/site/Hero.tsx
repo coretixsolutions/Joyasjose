@@ -29,19 +29,23 @@ export default function Hero() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <h1 className="mt-7 text-balance text-[clamp(2.6rem,6vw,4.9rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-bone">
-              I turn ad spend into{" "}
+            <h1 className="mt-7 text-balance text-[clamp(2.4rem,5.4vw,4.4rem)] font-semibold leading-[1] tracking-[-0.03em] text-bone">
+              Digital Marketer &{" "}
               <span className="font-serif font-normal italic tracking-[-0.01em] text-lime">
-                measurable growth.
-              </span>
+                Meta Ads Specialist
+              </span>{" "}
+              in Idukki
             </h1>
           </Reveal>
 
           <Reveal delay={0.16}>
             <p className="mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              I&apos;m a digital marketer and Meta Ads specialist based in
-              Idukki, Kerala. I plan, run, and optimize campaigns across Meta,
-              search, and social — with one goal: results you can measure.
+              <span className="font-serif text-lg italic text-bone sm:text-xl">
+                I turn ad spend into measurable growth.
+              </span>{" "}
+              I plan, run, and optimize campaigns across Meta, search, and
+              social for businesses in Idukki, Kerala — with one goal: results
+              you can measure.
             </p>
           </Reveal>
 

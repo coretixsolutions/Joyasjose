@@ -17,14 +17,19 @@ export default function Counter({
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
   const reduce = useReducedMotion();
-  const [value, setValue] = useState(0);
+  // Start at the final value so the server-rendered HTML (and crawlers) see
+  // the real number. The count-up starts only after the page is interactive.
+  const [value, setValue] = useState(to);
+  const [animate, setAnimate] = useState(false);
 
   useEffect(() => {
-    if (!inView) return;
-    if (reduce) {
-      setValue(to);
-      return;
-    }
+    if (reduce) return;
+    setValue(0);
+    setAnimate(true);
+  }, [reduce]);
+
+  useEffect(() => {
+    if (!animate || !inView) return;
     let raf = 0;
     const start = performance.now();
     const tick = (now: number) => {
@@ -34,7 +39,7 @@ export default function Counter({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [inView, to, duration, reduce]);
+  }, [animate, inView, to, duration]);
 
   return (
     <span ref={ref} className={className}>

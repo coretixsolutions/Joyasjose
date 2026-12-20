@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import Reveal from "@/components/ui/Reveal";
 import { PROCESS_STEPS } from "@/lib/portfolio";
 import SectionIntro from "./SectionIntro";
@@ -48,6 +47,7 @@ export default function Process() {
                     type="button"
                     onClick={() => setActive(open ? -1 : i)}
                     aria-expanded={open}
+                    aria-controls={`process-panel-${i}`}
                     className="flex w-full items-center gap-5 px-5 py-5 text-left sm:px-6"
                   >
                     <span
@@ -76,32 +76,27 @@ export default function Process() {
                     </span>
                   </button>
 
-                  <AnimatePresence initial={false}>
-                    {open && (
-                      <motion.div
-                        key="content"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{
-                          duration: 0.35,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                      >
-                        <div className="px-5 pb-6 pl-14 pr-6 sm:px-6 sm:pl-[4.25rem]">
-                          <p className="text-sm leading-relaxed text-muted">
-                            {step.body}
-                          </p>
-                          <p className="mt-3 text-xs text-lime/90">
-                            <span className="font-medium uppercase tracking-wider">
-                              Output:
-                            </span>{" "}
-                            {step.output}
-                          </p>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {/* Every step stays in the HTML; only its height changes. */}
+                  <div
+                    id={`process-panel-${i}`}
+                    className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                      open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="px-5 pb-6 pl-14 pr-6 sm:px-6 sm:pl-[4.25rem]">
+                        <p className="text-sm leading-relaxed text-muted">
+                          {step.body}
+                        </p>
+                        <p className="mt-3 text-xs text-lime/90">
+                          <span className="font-medium uppercase tracking-wider">
+                            Output:
+                          </span>{" "}
+                          {step.output}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               );
             })}

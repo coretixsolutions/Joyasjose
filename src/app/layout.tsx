@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import {
   SITE_DESCRIPTION,
-  SITE_KEYWORDS,
   SITE_NAME,
   SITE_TITLE,
   SITE_URL,
@@ -27,10 +26,9 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  keywords: SITE_KEYWORDS,
-  authors: [{ name: "Coretix Solutions" }],
-  creator: "Coretix Solutions",
-  publisher: "Coretix Solutions",
+  authors: [{ name: "Joyas Jose", url: SITE_URL }],
+  creator: "Joyas Jose",
+  publisher: "Joyas Jose",
   category: "Digital Marketing",
   alternates: {
     canonical: "/",

@@ -221,24 +221,24 @@ export interface FaqItem {
 
 export const FAQS: FaqItem[] = [
   {
-    q: "What services do you offer?",
-    a: "Meta Ads (Facebook and Instagram), SEO, social media management, YouTube marketing, and performance marketing. You can hire me for one channel or for the full plan, whatever your business needs now.",
+    q: "What does a digital marketer in Idukki do?",
+    a: "I help businesses in Idukki and across Kerala get found and get leads online. My services are Meta Ads (Facebook and Instagram), SEO, social media management, YouTube marketing, and performance marketing. You can hire me for one channel or for the full plan, whatever your business needs now.",
   },
   {
     q: "Do you work with small local businesses in Idukki and across Kerala?",
     a: "Yes — that is most of who I work with. Shops, resorts, homestays, clinics, tuition centres, and IT firms across Idukki, Ernakulam, Thrissur, and nearby towns. I write ads in Malayalam, English, or both, so you reach the right people close by and far.",
   },
   {
-    q: "How much ad budget do I need to start?",
-    a: "It depends on your goal and your market. A local business can start with a small daily test budget, and we raise it once the ads prove they bring results. I help you set a test amount that gives each campaign enough data to judge.",
+    q: "How much ad budget do I need to start Meta Ads?",
+    a: "You can start with a small daily test budget. The right amount depends on your goal and your market, so I help you set a test amount that gives each campaign enough data to judge. We raise it once the ads prove they bring results.",
   },
   {
-    q: "How soon can I see results?",
+    q: "How long does it take to see results from Meta Ads and SEO?",
     a: "Paid ads usually give their first useful signals after a few weeks of testing. SEO and content take longer, often three to six months. I report on progress as it happens, so you are never waiting in the dark.",
   },
   {
-    q: "How do we get started?",
-    a: "Send a message through the contact form or email me. We start with a short talk about your business and goals, then I share a clear plan, a timeline, and the cost — in plain words, no jargon.",
+    q: "How do I start working with Joyas Jose?",
+    a: "Send a message through the contact form, email me, or message me on WhatsApp. We start with a short talk about your business and goals, then I share a clear plan, a timeline, and the cost — in plain words, no jargon.",
   },
 ];
 
