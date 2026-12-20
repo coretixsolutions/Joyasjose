@@ -12,6 +12,7 @@ const LINKS = [
   { href: "#experience", label: "Experience" },
   { href: "#testimonials", label: "Testimonials" },
   { href: "#faq", label: "FAQ" },
+  { href: "/blog", label: "Blog" },
 ];
 
 export default function Nav() {
@@ -40,7 +41,7 @@ export default function Nav() {
       { rootMargin: "-40% 0px -55% 0px" },
     );
     if (pathname !== "/") return;
-    LINKS.forEach((link) => {
+    LINKS.filter((link) => link.href.startsWith("#")).forEach((link) => {
       const el = document.getElementById(link.href.slice(1));
       if (el) observer.observe(el);
     });
@@ -72,19 +73,24 @@ export default function Nav() {
           </a>
 
           <nav className="hidden items-center gap-1 md:flex">
-            {LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={`${base}${link.href}`}
-                className={`rounded-full px-3.5 py-2 text-sm transition-colors ${
-                  active === link.href
-                    ? "text-lime"
-                    : "text-muted hover:text-bone"
-                }`}
-              >
-                {link.label}
-              </a>
-            ))}
+            {LINKS.map((link) => {
+              const href = link.href.startsWith("/")
+                ? link.href
+                : `${base}${link.href}`;
+              return (
+                <a
+                  key={link.href}
+                  href={href}
+                  className={`rounded-full px-3.5 py-2 text-sm transition-colors ${
+                    active === link.href
+                      ? "text-lime"
+                      : "text-muted hover:text-bone"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-2">
@@ -136,7 +142,7 @@ export default function Nav() {
               {LINKS.map((link, i) => (
                 <motion.a
                   key={link.href}
-                  href={`${base}${link.href}`}
+                  href={link.href.startsWith("/") ? link.href : `${base}${link.href}`}
                   onClick={() => setOpen(false)}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
