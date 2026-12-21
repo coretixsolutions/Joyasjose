@@ -20,7 +20,7 @@ export default function Testimonials() {
               </span>
             </>
           }
-          lead="Words from the businesses I work with. The cards marked Sample are placeholders and will be replaced with real client reviews."
+          lead="Words from the businesses and teams I work with."
         />
 
         <div className="mt-12 grid gap-4 md:grid-cols-3">
