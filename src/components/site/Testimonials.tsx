@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Reveal from "@/components/ui/Reveal";
 import { TESTIMONIALS } from "@/lib/portfolio";
@@ -18,22 +18,17 @@ function initials(name: string) {
 export default function Testimonials() {
   const reduce = useReducedMotion();
   const count = TESTIMONIALS.length;
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  const next = useCallback(() => setIndex((i) => (i + 1) % count), [count]);
-  const prev = useCallback(
-    () => setIndex((i) => (i - 1 + count) % count),
-    [count],
+  const [order, setOrder] = useState<number[]>(() =>
+    TESTIMONIALS.map((_, i) => i),
   );
 
-  useEffect(() => {
-    if (reduce || paused || count < 2) return;
-    const id = setInterval(next, 6000);
-    return () => clearInterval(id);
-  }, [reduce, paused, next, count]);
+  const next = useCallback(() => {
+    setOrder((prev) => [...prev.slice(1), prev[0]]);
+  }, []);
 
-  const containerRef = useRef<HTMLDivElement>(null);
+  const prev = useCallback(() => {
+    setOrder((prev) => [prev[prev.length - 1], ...prev.slice(0, -1)]);
+  }, []);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowLeft") {
@@ -62,79 +57,99 @@ export default function Testimonials() {
               </span>
             </>
           }
-          lead="Words from the businesses and teams I work with. Use the arrows or swipe to move between them."
+          lead="Words from the businesses and teams I work with. Drag the top card away to see the next one."
         />
 
         <Reveal delay={0.1} className="mt-12">
           <div
-            ref={containerRef}
-            className="relative overflow-hidden rounded-3xl border border-white/10 bg-panel/40 focus:outline-none"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-            onFocus={() => setPaused(true)}
-            onBlur={() => setPaused(false)}
+            className="relative mx-auto max-w-3xl focus:outline-none"
             tabIndex={0}
             onKeyDown={onKeyDown}
             aria-roledescription="carousel"
             aria-label="Testimonials"
           >
-            <motion.div
-              className="flex"
-              animate={{ x: `-${index * 100}%` }}
-              transition={
-                reduce
-                  ? { duration: 0 }
-                  : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
-              }
-              drag={reduce ? false : "x"}
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.15}
-              onDragEnd={(_, info) => {
-                if (info.offset.x < -80) next();
-                else if (info.offset.x > 80) prev();
-              }}
-            >
-              {TESTIMONIALS.map((t, i) => (
-                <article
-                  key={`${t.name}-${i}`}
-                  className="w-full shrink-0 p-8 sm:p-12 lg:p-16"
-                  aria-roledescription="slide"
-                  aria-label={`${i + 1} of ${count}`}
-                  aria-hidden={i !== index}
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <span
-                      aria-hidden
-                      className="font-serif text-6xl leading-[0.8] text-lime/80 sm:text-7xl"
+            <div className="grid">
+              {order.map((idx, pos) => {
+                const t = TESTIMONIALS[idx];
+                const isTop = pos === 0;
+                const depth = Math.min(pos, 2);
+                return (
+                  <motion.article
+                    key={idx}
+                    className="col-start-1 row-start-1"
+                    style={{ zIndex: count - pos }}
+                    initial={false}
+                    animate={{
+                      scale: 1 - depth * 0.05,
+                      y: depth * 20,
+                      opacity: pos > 2 ? 0 : 1,
+                    }}
+                    transition={
+                      reduce
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 300, damping: 30 }
+                    }
+                    drag={isTop && !reduce ? "x" : false}
+                    dragConstraints={{ left: 0, right: 0 }}
+                    dragElastic={0.7}
+                    whileDrag={{ scale: 1.02, cursor: "grabbing" }}
+                    onDragEnd={(_, info) => {
+                      if (info.offset.x < -120) next();
+                      else if (info.offset.x > 120) prev();
+                    }}
+                    aria-roledescription="slide"
+                    aria-label={`${pos + 1} of ${count}`}
+                    aria-hidden={!isTop}
+                  >
+                    <figure
+                      className={`flex h-full flex-col rounded-3xl border p-8 sm:p-12 ${
+                        isTop
+                          ? "cursor-grab border-lime/30 bg-panel shadow-[0_24px_80px_-24px_rgba(201,245,106,0.25)] active:cursor-grabbing"
+                          : "border-white/10 bg-panel/70"
+                      }`}
                     >
-                      &ldquo;
-                    </span>
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-lime/30 bg-lime/10 font-mono text-sm font-semibold text-lime">
-                      {initials(t.name)}
-                    </div>
-                  </div>
-                  <blockquote className="mt-6 text-lg leading-relaxed text-bone/95 sm:text-xl lg:text-2xl">
-                    <p>{t.quote}</p>
-                  </blockquote>
-                  <figcaption className="mt-10 border-t border-white/10 pt-6">
-                    <p className="text-base font-semibold text-bone">{t.name}</p>
-                    <p className="mt-1 text-sm text-muted">{t.role}</p>
-                  </figcaption>
-                </article>
-              ))}
-            </motion.div>
+                      <div className="flex items-start justify-between gap-4">
+                        <span
+                          aria-hidden
+                          className="font-serif text-6xl leading-[0.8] text-lime/80 sm:text-7xl"
+                        >
+                          &ldquo;
+                        </span>
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-lime/30 bg-lime/10 font-mono text-sm font-semibold text-lime">
+                          {initials(t.name)}
+                        </div>
+                      </div>
+                      <blockquote className="mt-6 flex-1 text-lg leading-relaxed text-bone/95 sm:text-xl">
+                        <p>{t.quote}</p>
+                      </blockquote>
+                      <figcaption className="mt-10 border-t border-white/10 pt-6">
+                        <p className="text-base font-semibold text-bone">
+                          {t.name}
+                        </p>
+                        <p className="mt-1 text-sm text-muted">{t.role}</p>
+                      </figcaption>
+                    </figure>
+                  </motion.article>
+                );
+              })}
+            </div>
 
-            <div className="flex items-center justify-between gap-4 border-t border-white/10 px-8 py-5 sm:px-12">
+            <div className="mt-8 flex items-center justify-between gap-4">
               <div className="flex items-center gap-2">
                 {TESTIMONIALS.map((_, i) => (
                   <button
                     key={i}
                     type="button"
-                    onClick={() => setIndex(i)}
+                    onClick={() =>
+                      setOrder((prev) => {
+                        const at = prev.indexOf(i);
+                        return [...prev.slice(at), ...prev.slice(0, at)];
+                      })
+                    }
                     aria-label={`Show testimonial ${i + 1}`}
-                    aria-current={i === index}
+                    aria-current={order[0] === i}
                     className={`h-1.5 rounded-full transition-all duration-300 ${
-                      i === index
+                      order[0] === i
                         ? "w-8 bg-lime"
                         : "w-2 bg-white/20 hover:bg-white/40"
                     }`}
