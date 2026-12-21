@@ -68,7 +68,12 @@ export default function Testimonials() {
             aria-roledescription="carousel"
             aria-label="Testimonials"
           >
-            <div className="grid">
+            <div className="relative">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -inset-6 -z-10 rounded-[40px] bg-lime/5 blur-3xl"
+              />
+              <div className="grid">
               {order.map((idx, pos) => {
                 const t = TESTIMONIALS[idx];
                 const isTop = pos === 0;
@@ -119,7 +124,7 @@ export default function Testimonials() {
                           {initials(t.name)}
                         </div>
                       </div>
-                      <blockquote className="mt-6 flex-1 text-lg leading-relaxed text-bone/95 sm:text-xl">
+                      <blockquote className="mt-6 flex-1 font-serif text-lg italic leading-relaxed text-bone/95 sm:text-xl lg:text-[1.35rem]">
                         <p>{t.quote}</p>
                       </blockquote>
                       <figcaption className="mt-10 border-t border-white/10 pt-6">
@@ -132,6 +137,7 @@ export default function Testimonials() {
                   </motion.article>
                 );
               })}
+              </div>
             </div>
 
             <div className="mt-8 flex items-center justify-between gap-4">

@@ -62,19 +62,19 @@ export interface Testimonial {
 export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
-      "Working with Joyas on my personal website was a great experience. He understood my requirements and worked on improving the website's SEO, keyword optimization, and overall search engine visibility. His approach to identifying improvements and implementing the right strategies was impressive. I appreciate his dedication, attention to detail, and commitment to delivering quality work.",
+      "Working with Joyas on my personal website was a great experience. He understood my requirements and improved the website's SEO, keyword optimization, and overall search engine visibility. I appreciate his dedication, attention to detail, and commitment to delivering quality work.",
     name: "Joe Ann Rajesh",
     role: "CTO, Coretix Solutions",
   },
   {
     quote:
-      "Joyas has been a dedicated and creative member of our team, contributing to various digital marketing activities. His work includes social media management, content planning, campaign execution, and lead generation initiatives. He demonstrates a good understanding of digital platforms and approaches each task with creativity and strategic thinking. His ability to manage multiple responsibilities, adapt to new requirements, and maintain consistency in his work is appreciated. We value his contributions and commitment to the team.",
+      "Joyas has been a dedicated and creative member of our team. His work includes social media management, content planning, campaign execution, and lead generation. He demonstrates a good understanding of digital platforms and approaches each task with creativity and strategic thinking. We value his contributions and commitment to the team.",
     name: "Managing Director",
     role: "Insignia Inventive Solutions",
   },
   {
     quote:
-      "Working with Joyas on digital marketing and brand development has been a positive experience. He brings creative ideas, strategic thinking, and a strong interest in helping businesses build their online presence. From social media planning and content creation to branding and digital marketing strategies, he focuses on finding practical ways to improve brand visibility and audience engagement. His enthusiasm for learning, problem-solving approach, and commitment to growth make him a valuable person to collaborate with.",
+      "He brings creative ideas, strategic thinking, and a strong interest in helping businesses build their online presence. From social media planning and content creation to branding and digital marketing strategies, he focuses on finding practical ways to improve brand visibility and audience engagement. His enthusiasm for learning and commitment to growth make him a valuable person to collaborate with.",
     name: "Coretix Solutions team",
     role: "Coretix Solutions",
   },
