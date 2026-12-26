@@ -72,6 +72,32 @@ body::after {
   animation: float 6s ease-in-out infinite;
 }
 
+@keyframes wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10% {
+    transform: rotate(14deg);
+  }
+  20% {
+    transform: rotate(-8deg);
+  }
+  30% {
+    transform: rotate(14deg);
+  }
+  40% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+.animate-wave {
+  animation: wave 2.4s ease-in-out 0.9s 2;
+}
+
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -95,6 +121,9 @@ body::after {
     animation: none;
   }
   .animate-float {
+    animation: none;
+  }
+  .animate-wave {
     animation: none;
   }
 }

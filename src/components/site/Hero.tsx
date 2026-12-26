@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Greeting from "@/components/ui/Greeting";
 import Reveal from "@/components/ui/Reveal";
 import SocialLinks from "./SocialLinks";
 
@@ -28,8 +29,10 @@ export default function Hero() {
             </div>
           </Reveal>
 
+          <Greeting />
+
           <Reveal delay={0.08}>
-            <h1 className="mt-7 text-balance text-[clamp(2.4rem,5.4vw,4.4rem)] font-semibold leading-[1] tracking-[-0.03em] text-bone">
+            <h1 className="mt-4 text-balance text-[clamp(2.4rem,5.4vw,4.4rem)] font-semibold leading-[1] tracking-[-0.03em] text-bone">
               Digital Marketer &{" "}
               <span className="font-serif font-normal italic tracking-[-0.01em] text-lime">
                 Meta Ads Specialist
