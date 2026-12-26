@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 
 const LEAD = "Hi, I'm";
-const NAME = "Joyas";
+const NAME = "Joyas Jose";
 
 function Letters({
   text,
@@ -43,7 +43,7 @@ export default function Greeting() {
 
   return (
     <p
-      aria-label="Hi, I'm Joyas"
+      aria-label="Hi, I'm Joyas Jose"
       className="mt-6 flex items-baseline gap-2 text-xl font-medium tracking-[-0.01em] text-bone/90 sm:text-2xl"
     >
       <span className="inline-flex">
@@ -52,15 +52,6 @@ export default function Greeting() {
       <span className="inline-flex font-serif text-[1.25em] italic text-lime [text-shadow:0_0_28px_rgba(201,245,106,0.35)]">
         <Letters text={NAME} delay={0.22} reduce={reduce} />
       </span>
-      <motion.span
-        aria-hidden
-        className="inline-block origin-bottom-right text-[1.1em]"
-        initial={reduce ? undefined : { opacity: 0, scale: 0.6 }}
-        animate={reduce ? undefined : { opacity: 1, scale: 1 }}
-        transition={{ delay: 0.55, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <span className="inline-block origin-bottom-right animate-wave">👋</span>
-      </motion.span>
     </p>
   );
 }
